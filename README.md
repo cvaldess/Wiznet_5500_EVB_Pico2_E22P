@@ -6,8 +6,8 @@ A custom PCB carrier board built around the **WIZnet W5500-EVB-Pico2** (an RP235
 
 <a href="https://www.pcbway.com/project/shareproject/Wiznet_5500_EVB_Pico2_E22P_1ffbe646.html"><img src="https://www.pcbway.com/project/img/images/frompcbway-1220.png" alt="PCB from PCBWay" /></a>
 
-Everything needed to build this board yourself is in this repository, under the GPL: the schematic,
-the Gerbers, the main components and the pin mapping.
+Everything needed to build this board yourself is in this repository, under the GPL: the KiCad
+source, the schematic, the Gerbers, the main components and the pin mapping.
 
 > Meshtastic is a trademark of Meshtastic LLC. This board is an independent design, not
 > affiliated with or endorsed by Meshtastic LLC.
@@ -47,6 +47,17 @@ This project is licensed under the [GNU General Public License v2.0](LICENSE).
 The full V2.0 schematic is available as a JPG file:
 
 ![Schematics](SCH_W5500_evb_Pico2-E22P.jpg)
+
+## KiCad Source
+
+The complete KiCad 10 project is in [`kicad/`](kicad/): open `kicad/W5500-EVB-Pico2-E22P.kicad_pro`.
+It is self-contained. Every symbol, footprint and 3D model the board uses that is not in the standard
+KiCad libraries is bundled in the project's own libraries (`kicad/*.kicad_sym`, `kicad/*.pretty`,
+`kicad/3dmodels/`, `kicad/EASYEDA_MODELS/`) and referenced through `${KIPRJMOD}`.
+
+[`Gerber_W5500_evb_Pico2-E22P.zip`](Gerber_W5500_evb_Pico2-E22P.zip) is the 2026-11-15 export that
+PCBWay fabricated. Since then R12 and R13 (the 4.7 k I2C pull-ups) are marked do-not-populate in the
+KiCad source; re-exporting the Gerbers from it gives identical copper, mask, paste and silkscreen.
 
 ## Bill of Materials
 
@@ -95,7 +106,7 @@ bridge 2-3 to drive TXEN from GP6 instead (not tested yet).
 | SE050 enable | GP7 | |
 | GPS TX (MCU → GPS) | GP8 | UART1 |
 | GPS RX (GPS → MCU) | GP9 | UART1 |
-| GPS PPS | GP26 | not tested yet |
+| GPS PPS | GP26 | Meshtastic's GPS PPS discipline holds the clock to ±5 µs per pulse (bench, 2026-11) |
 | GPS power enable | GP22 | TPS22917 load switch: the GPS has no power until GP22 is driven high |
 | GPS reset | GP27 | on-board GPS02-UBX only |
 | E22P TXEN (alternative) | GP6 | only with JP3 bridged 2-3 |

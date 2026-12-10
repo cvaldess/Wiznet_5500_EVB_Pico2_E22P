@@ -1,0 +1,12 @@
+# KiCad per-user state, caches, autosaves and backups
+*.kicad_prl
+*-backups/
+_autosave-*
+*.bak
+*.lck
+fp-info-cache
+\#auto_saved_files\#
+.history/
+
+# Claude Code local permissions (may contain secrets)
+.claude/settings.local.json
